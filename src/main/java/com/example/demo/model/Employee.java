@@ -28,24 +28,13 @@ public class Employee {
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(unique = true, nullable = false)
     private String employeeNo;
-
-    @NotNull
     private String title;
-    @NotNull
     private String firstName;
-    @NotNull
     private String surname;
-    @NotNull
-    @Past(message = "Date of birth must be in the past")
     private LocalDate dob;
-
     @Enumerated(EnumType.STRING)
-    @NotNull
     private Gender gender;
-
-    @NotNull
-    @Email(message = "Invalid email format")
+    @Column(unique = true)
     private String email;
-    @NotNull
     private String address;
 }
